@@ -1,0 +1,23 @@
+{
+  "company": "Velmont Supply",
+  "fictional": true,
+  "currency": "$",
+  "fiscal_year_first_month": 9,
+  "tax_multiplier": 1.14975,
+  "as_of": null,
+  "customer_sheet": "Customers",
+  "control_sheet": "GL Control",
+  "horizon_days": 60,
+  "active_days": 120,
+  "min_invoices": 3,
+  "backtest_snapshots": 12,
+  "late_ratio": 1.5,
+  "drop_trigger": 0.3,
+  "overdue_grace_days": 30,
+  "overdue_min_amount": 250,
+  "calls_per_month": 10,
+  "exclude_types": [
+    "Staff"
+  ],
+  "goals": "Grow 2027 sales by 5% without adding salesmen. Reduce invoices more than 30 days overdue. Every active customer has a named owner."
+}

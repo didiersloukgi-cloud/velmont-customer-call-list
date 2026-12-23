@@ -1,0 +1,243 @@
+{
+ "company": "Client A",
+ "as_of": "2026-11-30",
+ "goals": "Grow 2027 sales by 5% without adding salesmen. Reduce invoices more than 30 days overdue. Every active customer has a named owner.",
+ "currency": "$",
+ "call_list": [
+  {
+   "rank": 1,
+   "customer": "C175",
+   "owner": "S04",
+   "risk": 0.64,
+   "sales_12m": 42820,
+   "at_stake": 27260,
+   "overdue": 0,
+   "action": "Call this week",
+   "why": "100 days since last invoice, usual gap 4 days"
+  },
+  {
+   "rank": 2,
+   "customer": "C042",
+   "owner": "S08",
+   "risk": 0.67,
+   "sales_12m": 32160,
+   "at_stake": 21400,
+   "overdue": 0,
+   "action": "Call this week",
+   "why": "92 days since last invoice, usual gap 6 days"
+  },
+  {
+   "rank": 3,
+   "customer": "C190",
+   "owner": "S02",
+   "risk": 0.7,
+   "sales_12m": 28950,
+   "at_stake": 20320,
+   "overdue": 1250,
+   "action": "Collect first, then sell",
+   "why": "96 days since last invoice, usual gap 10 days"
+  },
+  {
+   "rank": 4,
+   "customer": "C033",
+   "owner": "S03",
+   "risk": 0.79,
+   "sales_12m": 23530,
+   "at_stake": 18600,
+   "overdue": 0,
+   "action": "Call this week",
+   "why": "113 days since last invoice, usual gap 6 days"
+  },
+  {
+   "rank": 5,
+   "customer": "C011",
+   "owner": "Unassigned",
+   "risk": 0.5,
+   "sales_12m": 34690,
+   "at_stake": 17290,
+   "overdue": 0,
+   "action": "Assign an owner, then call",
+   "why": "94 days since last invoice, usual gap 5 days"
+  },
+  {
+   "rank": 6,
+   "customer": "C196",
+   "owner": "S09",
+   "risk": 0.64,
+   "sales_12m": 20480,
+   "at_stake": 13060,
+   "overdue": 0,
+   "action": "Call this week",
+   "why": "93 days since last invoice, usual gap 10 days"
+  },
+  {
+   "rank": 7,
+   "customer": "C195",
+   "owner": "S01",
+   "risk": 0.56,
+   "sales_12m": 20770,
+   "at_stake": 11580,
+   "overdue": 0,
+   "action": "Call this week",
+   "why": "96 days since last invoice, usual gap 5 days"
+  },
+  {
+   "rank": 8,
+   "customer": "C043",
+   "owner": "S06",
+   "risk": 0.74,
+   "sales_12m": 12610,
+   "at_stake": 9360,
+   "overdue": 0,
+   "action": "Call this week",
+   "why": "99 days since last invoice, usual gap 9 days"
+  },
+  {
+   "rank": 9,
+   "customer": "C034",
+   "owner": "S01",
+   "risk": 0.81,
+   "sales_12m": 3560,
+   "at_stake": 2900,
+   "overdue": 0,
+   "action": "Call this week",
+   "why": "101 days since last invoice, usual gap 30 days"
+  },
+  {
+   "rank": 10,
+   "customer": "C041",
+   "owner": "S04",
+   "risk": 0.04,
+   "sales_12m": 48830,
+   "at_stake": 1940,
+   "overdue": 1000,
+   "action": "Collect first, then sell",
+   "why": "13 days since last invoice, usual gap 6 days"
+  }
+ ],
+ "risk_facts": {
+  "test_months": 12,
+  "customers_scored": 76.1,
+  "silent_per_month": 12.9,
+  "silent_annual_sales": 151657,
+  "base_rate": 0.17,
+  "came_back_share": 0.135,
+  "horizon_days": 60
+ },
+ "model": "Logistic regression",
+ "model_table": [
+  {
+   "Model": "Days since last invoice (rule)",
+   "AUC": 0.878,
+   "Silent sales caught by the list": null
+  },
+  {
+   "Model": "Logistic regression",
+   "AUC": 0.89,
+   "Silent sales caught by the list": 0.597
+  },
+  {
+   "Model": "XGBoost",
+   "AUC": 0.917,
+   "Silent sales caught by the list": 0.63
+  }
+ ],
+ "list_test": [
+  {
+   "Method": "Longest since last invoice",
+   "Went silent": 0.567,
+   "Silent sales caught": 0.376
+  },
+  {
+   "Method": "Biggest customers",
+   "Went silent": 0.0,
+   "Silent sales caught": 0.0
+  },
+  {
+   "Method": "Model risk only",
+   "Went silent": 0.575,
+   "Silent sales caught": 0.141
+  },
+  {
+   "Method": "Risk x value, late or falling customers",
+   "Went silent": 0.383,
+   "Silent sales caught": 0.597
+  }
+ ],
+ "calibration": [
+  {
+   "band": "(-0.001, 0.2]",
+   "customers": 641,
+   "predicted": 0.04,
+   "actual": 0.05
+  },
+  {
+   "band": "(0.2, 0.4]",
+   "customers": 137,
+   "predicted": 0.28,
+   "actual": 0.23
+  },
+  {
+   "band": "(0.4, 0.6]",
+   "customers": 69,
+   "predicted": 0.48,
+   "actual": 0.51
+  },
+  {
+   "band": "(0.6, 0.8]",
+   "customers": 45,
+   "predicted": 0.69,
+   "actual": 0.78
+  },
+  {
+   "band": "(0.8, 1.0]",
+   "customers": 21,
+   "predicted": 0.86,
+   "actual": 0.95
+  }
+ ],
+ "forecast_check": {
+  "months": 11,
+  "actual": 6050594,
+  "forecast": 5508064,
+  "gap_pct": -0.0897,
+  "monthly_error": 0.0971,
+  "full_year_forecast": 5996205
+ },
+ "year_estimate": 6641308,
+ "next_year": 8070772,
+ "forecast_model": "Holt-Winters",
+ "forecast_error": 0.076,
+ "next_year_range": [
+  7048000,
+  8952000
+ ],
+ "concentration": {
+  "top_customer": "C070",
+  "top_share": 0.224,
+  "growth_total": 0.157,
+  "growth_without_top": 0.093
+ },
+ "overdue_total": 193600,
+ "candidates": 21,
+ "data_quality": {
+  "raw_rows": 13215,
+  "clean_rows": 13001,
+  "duplicates_removed": 185,
+  "amounts_rebuilt": 41,
+  "quarantined": 4,
+  "closed_before_invoice": 72,
+  "due_estimated": 518,
+  "dates_not_matching_period": 0,
+  "owner_source": {
+   "Invoice": 11011,
+   "Unassigned": 1204,
+   "Customer record": 786
+  },
+  "customers": 196
+ },
+ "tie_out": {
+  "OK": 43,
+  "Explained by quarantine": 4
+ }
+}
