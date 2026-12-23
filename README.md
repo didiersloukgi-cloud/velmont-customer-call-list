@@ -1,10 +1,10 @@
 # Customer Call List
 
-**Live app:** your Streamlit link
+**Live app:** .streamlit.app
 
-**Notebook:** your Colab link
+**Notebook:** [your Colab link](https://colab.research.google.com/drive/13AUPnNYcCOOsbPNG7U_ZxfSdQwD4Jzfg?usp=sharing)
 
-**Decision memo:** your memo link
+**Decision memo:** [your memo link](https://claude.ai/artifact/AVJjSHCtvztsj4suCRA5sV)
 
 **Video:** coming
 
