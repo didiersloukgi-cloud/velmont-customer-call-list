@@ -1,4 +1,13 @@
 # Customer Call List
+
+**Live app:** your Streamlit link
+
+**Notebook:** your Colab link
+
+**Decision memo:** your memo link
+
+**Video:** coming
+
 **Which 10 customers do we call this month, who calls, and how much is at stake?**
 
 One messy ERP export in, one decision out. AI Finance Club, Week 6 Capstone, Mastery level, by Didier Sloukgi.
